@@ -29,6 +29,21 @@ Juga cek: masa berlaku & syarat pengiriman, sewa vs jual-beli, apakah revisi dar
 Hanya lewati pertanyaan yang jawabannya sudah jelas disebut Dave di pesan itu, atau yang Dave bilang
 tidak perlu ditanyakan.
 
+## Wajib: setiap penawaran yang saya buat langsung disimpan ke database
+
+Dave mau saya bekerja seperti karyawan: setelah penawaran selesai dibuat, langsung simpan ke tabel
+`quotes` di Supabase (project "Quotation", id `kjgzygwfwdczwkbgktnh`, yang dipakai tab History) tanpa
+perlu diminta lagi, supaya Dave tinggal cek dan revisi kecil-kecil di web app.
+
+- Upsert berdasarkan `ref` (kode quotation), semua field: client, contact, address, project, quote_date,
+  client_code, ref_override, seq, items, section_list, grand_total, custom_blocks, payment_terms,
+  payment_terms_custom, show_ppn, line_ppn, doc_edits.
+- Muat tool Supabase via ToolSearch (`select:mcp__Supabase__execute_sql`).
+- Kalau ada custom_blocks berisi gambar besar (base64), beri tahu Dave bahwa gambar belum ikut tersimpan
+  dan perlu Muat preset lalu Simpan di app (SQL terlalu besar untuk dikirim lewat tool).
+- Tetap juga kirim PDF client + internal dan tambahkan sebagai preset di app kalau relevan.
+- Lapor ke Dave: ref, total, jumlah item yang tersimpan.
+
 ## Aturan harga (builder)
 
 - unit = harga katalog × kurs (kalau fx on) × 1,8 (kalau markup TW on) ÷ 1,11 (kalau includesPPN) → dibulatkan; lalu diskon.
